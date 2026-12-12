@@ -1,0 +1,6 @@
+# Simulation outputs
+*.vvp
+*.vcd
+*.fst
+sim_build/
+obj_dir/
