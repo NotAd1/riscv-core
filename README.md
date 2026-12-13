@@ -60,3 +60,27 @@ at step 2: `we` stays 0 and port 2 keeps reading register 16 (`0x10`), yet
 other properties would have caught this bug.
 
 ![we=0 counterexample](img/we0_counterexample.png)
+
+### ALU: formal proof (SymbiYosys)
+
+`formal/alu_formal.sv` proves every ALU operation for all possible inputs
+(run `sby -f alu.sby` from `formal/`). Each property checks the operation a
+different way than the RTL computes it, so the check is not circular:
+
+| Op | Checked as |
+|---|---|
+| ADD / SUB | `result - a == b` / `result + b == a` |
+| AND / OR | De Morgan: `~(~a \| ~b)` / `~(~a & ~b)` |
+| XOR | `(result ^ b) == a` |
+| SLL / SRL | multiply / divide by `2^shamt` |
+| SRA | positive `a`: same as SRL; negative `a`: `~((~a) >> shamt)` |
+| SLT | different signs → the negative one is smaller; same signs → unsigned borrow |
+| SLTU | borrow bit of a 33-bit `a - b` |
+| unused opcodes | result is 0 |
+
+**Bug injection 3:** I changed SRA's `>>>` to `>>` (logical shift). The
+negative-SRA property failed: `a = 0xFFFF3FFE` (negative), shift amount 1, and
+the result was `0x7FFF9FFF` instead of `0xFFFF9FFF`. A 0 was shifted into the
+sign bit instead of a 1.
+
+![ALU SRA counterexample](img/alu_op7_cex.png)

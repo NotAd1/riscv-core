@@ -1,0 +1,17 @@
+# SymbiYosys config: prove the ALU properties.
+# Run from the formal/ folder:  sby -f alu.sby
+
+[options]
+mode prove
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read -formal alu.sv
+read -formal alu_formal.sv
+prep -top alu_formal
+
+[files]
+../rtl/alu.sv
+alu_formal.sv
