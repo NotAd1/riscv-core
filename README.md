@@ -51,3 +51,12 @@ failed and produced a counterexample, shown below: `rs1_addr` is 0, but
 `rs1_data` reads the garbage value `0x80000000` stored in `regs[0]`.
 
 ![x0 counterexample](img/x0_counterexample.png)
+
+**Bug injection 2:** I removed the `we` check from the register file's write,
+so it writes on every cycle. The no-write property (`we=0` → no change) failed
+at step 2: `we` stays 0 and port 2 keeps reading register 16 (`0x10`), yet
+`rs2_data` changes from `0xFFFFFFFF` to `0x00000000` at the clock edge, because
+`rd_data` was written into it anyway. Before this property existed, none of the
+other properties would have caught this bug.
+
+![we=0 counterexample](img/we0_counterexample.png)
