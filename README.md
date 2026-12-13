@@ -19,8 +19,24 @@ A RISC-V (RV32I) CPU written from scratch in SystemVerilog.
 |---|---|
 | `rtl/` | The hardware (synthesizable SystemVerilog) |
 | `tb/`  | Testbenches |
+| `formal/` | Formal properties and SymbiYosys configs |
+| `img/` | Images used in this README |
 
 ## Tools
 
 Free and open source: the [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build)
 (Icarus Verilog, Verilator, GTKWave, Yosys, SymbiYosys).
+
+## Verification
+
+### Register file: formal proof (SymbiYosys)
+
+The register file properties in `formal/regfile_formal.sv` are proven by
+k-induction (run `sby -f regfile.sby` from the `formal/` folder).
+
+**Bug injection:** I injected a bug into the register file (removed the x0
+check on read port 1) to test that the property check fails. The proof
+failed and produced a counterexample, shown below: `rs1_addr` is 0, but
+`rs1_data` reads the garbage value `0x80000000` stored in `regs[0]`.
+
+![x0 counterexample](img/x0_counterexample.png)
