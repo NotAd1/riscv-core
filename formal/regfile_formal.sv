@@ -54,7 +54,16 @@ always @(posedge clk) begin
   assert( rs2_data == $past(rd_data) );
 end
 
-
+always @(posedge clk) begin
+  if(past_valid && $past(we==0) && $past(rs1_addr)==rs1_addr)
+  begin
+    assert (rs1_data==$past(rs1_data));
+  end
+  if(past_valid && $past(we==0) && $past(rs2_addr)==rs2_addr)
+  begin
+    assert (rs2_data==$past(rs2_data));
+  end
+end
   //   - (more later)
 
 

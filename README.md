@@ -34,6 +34,16 @@ Free and open source: the [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-sui
 The register file properties in `formal/regfile_formal.sv` are proven by
 k-induction (run `sby -f regfile.sby` from the `formal/` folder).
 
+Properties proven:
+- x0 always reads 0 (both read ports)
+- both read ports return the same data for the same address
+- a written value reads back on the next cycle (both read ports)
+- with no write (`we=0`), a port reading the same address returns the same data
+
+**Solver note:** with the default yices solver, the proof stalled after adding
+the no-write property. Switching the engine to Bitwuzla (`smtbmc bitwuzla`)
+proves it in seconds; ABC PDR also passes.
+
 **Bug injection:** I injected a bug into the register file (removed the x0
 check on read port 1) to test that the property check fails. The proof
 failed and produced a counterexample, shown below: `rs1_addr` is 0, but

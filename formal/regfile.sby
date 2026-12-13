@@ -5,7 +5,7 @@
 mode prove
 
 [engines]
-smtbmc
+smtbmc bitwuzla
 
 [script]
 read -formal regfile.sv
