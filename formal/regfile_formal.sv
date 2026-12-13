@@ -23,9 +23,8 @@ module regfile_formal (
 
   );
 
-  // TODO 2: assertions, one at a time
-  //   - x0 always reads 0
 
+// prop 1
   always @(posedge clk) begin
   if (rs1_addr==0) begin
     assert (rs1_data==0);
@@ -34,13 +33,16 @@ module regfile_formal (
     assert (rs2_data==0);
   end
 end
+
+// prop 2
+
 always @(posedge clk) begin
   if(rs1_addr==rs2_addr) begin
     assert (rs1_data==rs2_data);
   end
 end
 
-//
+// prop 3
 logic past_valid=0;
 always @(posedge clk) past_valid<=1;
 // we need this cause in cycle 0 we should not use past_valid cause there isn't
@@ -54,6 +56,8 @@ always @(posedge clk) begin
   assert( rs2_data == $past(rd_data) );
 end
 
+//prop 4
+
 always @(posedge clk) begin
   if(past_valid && $past(we==0) && $past(rs1_addr)==rs1_addr)
   begin
@@ -64,7 +68,15 @@ always @(posedge clk) begin
     assert (rs2_data==$past(rs2_data));
   end
 end
-  //   - (more later)
+  // prop 5
+
+  always @(posedge clk) begin
+    
+    if(past_valid && $past(we==1) && $past(rd_addr)!=rs1_addr && $past(rs1_addr)==rs1_addr )
+    assert ( rs1_data==$past(rs1_data));
+    if(past_valid && $past(we==1) && $past(rd_addr)!=rs2_addr && $past(rs2_addr)==rs2_addr)
+    assert ( rs2_data==$past(rs2_data));
+  end
 
 
 endmodule

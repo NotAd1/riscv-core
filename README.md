@@ -39,6 +39,7 @@ Properties proven:
 - both read ports return the same data for the same address
 - a written value reads back on the next cycle (both read ports)
 - with no write (`we=0`), a port reading the same address returns the same data
+- a write does not change any other register (a port reading a different address than the one written returns the same data)
 
 **Solver note:** with the default yices solver, the proof stalled after adding
 the no-write property. Switching the engine to Bitwuzla (`smtbmc bitwuzla`)
