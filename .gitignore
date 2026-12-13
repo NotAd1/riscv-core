@@ -4,3 +4,6 @@
 *.fst
 sim_build/
 obj_dir/
+
+# SymbiYosys output folders (one per .sby file)
+formal/*/

@@ -1,0 +1,17 @@
+# SymbiYosys config: prove the register file properties.
+# Run from the formal/ folder:  sby -f regfile.sby
+
+[options]
+mode prove
+
+[engines]
+smtbmc
+
+[script]
+read -formal regfile.sv
+read -formal regfile_formal.sv
+prep -top regfile_formal
+
+[files]
+../rtl/regfile.sv
+regfile_formal.sv
